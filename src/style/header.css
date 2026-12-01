@@ -1,0 +1,19 @@
+@import "./variable/color.css";
+
+#header {
+  background-color: var(--color-primary);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 50px;
+  position: sticky;
+  top: 0;
+  right: 0;
+  transition: all;
+  transition-duration: 0.3s;
+  transition-timing-function: ease-in-out;
+}
+
+#header.visible {
+  transform: translateY(-100%);
+}
