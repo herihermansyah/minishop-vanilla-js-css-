@@ -1,6 +1,7 @@
 @import "./header.css";
 @import "./logo.css";
 @import "./user-action.css";
+@import "./product-card.css";
 @import "./variable/color.css";
 
 * {
@@ -9,4 +10,8 @@
   margin: 0;
   box-sizing: border-box;
   scroll-behavior: smooth;
+}
+
+#main {
+  padding: 15px 50px;
 }
