@@ -1,0 +1,8 @@
+@import "./variable/color.css";
+
+.logo-shop {
+  color: var(--color-border);
+}
+.logo-mini {
+  color: var(--color-outer);
+}
