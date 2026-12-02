@@ -14,12 +14,12 @@ const cartItems = Array.from({ length: 10 }).map((_, i) => ({
 // > render cart items
 // > increase and decrease quantity cart item
 
-const header = document.getElementById("header");
+const main = document.getElementById("main");
 
 const containerShoppingCart = createElement("div");
 containerShoppingCart.setClass("container-shopping-cart");
 
-header.appendChild(containerShoppingCart.element);
+main.appendChild(containerShoppingCart.element);
 
 function renderCartItems(items) {
   containerShoppingCart.innerHTML = "";
@@ -125,12 +125,21 @@ const totalPayment = createElement("p");
 totalPayment.setClass("total-payment");
 totalPayment.setInnerText("Total Payment(2): $200");
 
+// > checkout button
 const checkoutButton = createElement("button");
 checkoutButton.setClass("checkout-button");
 checkoutButton.setInnerText("Checkout");
+// > checkout button
+
+// > clear all cart button
+const clearAllCartButton = createElement("button");
+clearAllCartButton.setClass("clear-all-cart-button");
+clearAllCartButton.setInnerText("Clear All Cart");
+// > clear all cart button
 
 summaryOrder.element.appendChild(totalPayment.element);
 summaryOrder.element.appendChild(checkoutButton.element);
+summaryOrder.element.appendChild(clearAllCartButton.element);
 
 containerShoppingCart.element.appendChild(summaryOrder.element);
 // ========================= summary order =========================>
