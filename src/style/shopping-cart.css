@@ -1,7 +1,7 @@
 @import "./variable/color.css";
 
 .container-shopping-cart {
-  display: flex;
+  display: none;
   flex-direction: column;
   position: fixed;
   top: 10.7%;
@@ -15,10 +15,12 @@
   color: var(--color-primary);
   z-index: 99;
   transition: all;
-  transition-duration: 0.3s;
+  transition-duration: 0.2s;
   transition-timing-function: ease-in-out;
 }
-
+.toggle-cart {
+  display: flex;
+}
 .shopping-list {
   margin: 0 10px 0 10px;
   display: flex;
