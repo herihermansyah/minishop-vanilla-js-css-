@@ -2,6 +2,7 @@
 @import "./logo.css";
 @import "./user-action.css";
 @import "./product-card.css";
+@import "./shopping-cart.css";
 @import "./variable/color.css";
 
 * {
