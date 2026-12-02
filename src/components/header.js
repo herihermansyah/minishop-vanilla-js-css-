@@ -18,8 +18,10 @@ window.addEventListener("scroll", () => {
 
   if (scrollY > 50 && scrollY > currentScroll) {
     header.classList.add("visible");
+    containerShoppingCart.setClass("visible-cart");
   } else {
     header.classList.remove("visible");
+    containerShoppingCart.removeClass("visible-cart");
   }
 
   currentScroll = scrollY;
@@ -28,4 +30,3 @@ window.addEventListener("scroll", () => {
 
 header.appendChild(logo.element);
 header.appendChild(containerBadge.element);
-header.appendChild(containerShoppingCart.element);
