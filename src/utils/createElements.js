@@ -27,13 +27,26 @@ function createElement(tag) {
   }
   // set class =========================>
 
+  // remove class =========================>
+  function removeClass(className) {
+    element.classList.remove(className);
+  }
+  // remove class =========================>
+
   // set event =========================>
   function setEvent(attribute, callback) {
     element.addEventListener(attribute, callback);
   }
   // set event =========================>
 
-  return { element, setInnerText, setAttribute, setClass, setEvent };
+  return {
+    element,
+    setInnerText,
+    setAttribute,
+    setClass,
+    setEvent,
+    removeClass,
+  };
 }
 
 export default createElement;
