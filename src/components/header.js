@@ -1,3 +1,4 @@
+import { containerShoppingCart } from "./shoppingCart.js";
 import { logo } from "./ui/logo.js";
 import { containerBadge } from "./ui/userAction.js";
 // ======================== header ========================
@@ -27,3 +28,4 @@ window.addEventListener("scroll", () => {
 
 header.appendChild(logo.element);
 header.appendChild(containerBadge.element);
+header.appendChild(containerShoppingCart.element);
