@@ -1,5 +1,4 @@
 @import "./variable/color.css";
-@import "./variable/color.css";
 
 .container-shopping-cart {
   display: flex;
@@ -14,6 +13,10 @@
   width: 30%;
   overflow-y: auto;
   color: var(--color-primary);
+  z-index: 99;
+  transition: all;
+  transition-duration: 0.3s;
+  transition-timing-function: ease-in-out;
 }
 
 .shopping-list {
@@ -84,8 +87,20 @@
   background-color: var(--color-primary);
   color: var(--color-outer);
   padding: 2px;
-  color: var(--color-border);
   border-radius: 5px;
   cursor: pointer;
   font-weight: bold;
+}
+
+.clear-all-cart-button {
+  background-color: red;
+  color: var(--color-outer);
+  padding: 2px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.visible-cart {
+  transform: translateX(100%);
 }
