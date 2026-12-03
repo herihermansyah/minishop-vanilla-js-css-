@@ -2,6 +2,7 @@ import products from "../service/fetchProducts.js";
 import createElement from "../utils/createElements.js";
 import calculateDiscounted from "../utils/calculateDiscounted.js";
 import formatCurrency from "../utils/formatCurrency.js";
+import { cartItems } from "../store/cart-store.js";
 
 const main = document.getElementById("main");
 
@@ -74,6 +75,10 @@ products.forEach((item) => {
   const productButtonAddToCart = createElement("button");
   productButtonAddToCart.setClass("product-card-add-to-cart");
   productButtonAddToCart.setInnerText("Add To Cart");
+
+  productButtonAddToCart.setEvent("click", () => {
+    cartItems.addToCart(item);
+  });
   // product button add to cart =========================>
 
   productCard.element.appendChild(productThumbnail.element);
