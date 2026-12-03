@@ -1,14 +1,5 @@
+import { cartItems } from "../store/cart-store.js";
 import createElement from "../utils/createElements.js";
-
-const cartItems = Array.from({ length: 10 }).map((_, i) => ({
-  id: i + 1,
-  thumbnail:
-    "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
-  title: "herman herman herman herman herman hermans herman herman herman",
-  discountedPrice: 20,
-  quantity: 2,
-  totalPrice: 200,
-}));
 
 // ========================= shopping cart =========================>
 // > render cart items
@@ -22,7 +13,8 @@ containerShoppingCart.setClass("container-shopping-cart");
 main.appendChild(containerShoppingCart.element);
 
 function renderCartItems(items) {
-  containerShoppingCart.innerHTML = "";
+  containerShoppingCart.element.innerHTML = "";
+
   items.forEach((item) => {
     const shoppingList = createElement("div");
     shoppingList.setClass("shopping-list");
@@ -106,42 +98,41 @@ function renderCartItems(items) {
 
     shoppingList.element.appendChild(shoppingCartRight.element);
     // ==================== cart right side ====================>
-
     containerShoppingCart.element.appendChild(shoppingList.element);
   });
+
+  // ========================= summary order =========================>
+  // > container summary order
+  // > Total Payment
+  // > Checkout button
+  const summaryOrder = createElement("div");
+  summaryOrder.setClass("summary-order");
+  summaryOrder.setInnerText("Summary Order");
+
+  const totalPayment = createElement("p");
+  totalPayment.setClass("total-payment");
+  totalPayment.setInnerText("Total Payment(2): $200");
+
+  // > checkout button
+  const checkoutButton = createElement("button");
+  checkoutButton.setClass("checkout-button");
+  checkoutButton.setInnerText("Checkout");
+  // > checkout button
+
+  // > clear all cart button
+  const clearAllCartButton = createElement("button");
+  clearAllCartButton.setClass("clear-all-cart-button");
+  clearAllCartButton.setInnerText("Clear All Cart");
+  // > clear all cart button
+
+  summaryOrder.element.appendChild(totalPayment.element);
+  summaryOrder.element.appendChild(checkoutButton.element);
+  summaryOrder.element.appendChild(clearAllCartButton.element);
+
+  containerShoppingCart.element.appendChild(summaryOrder.element);
+  // ========================= summary order =========================>
 }
 
-renderCartItems(cartItems);
-
-// ========================= summary order =========================>
-// > container summary order
-// > Total Payment
-// > Checkout button
-const summaryOrder = createElement("div");
-summaryOrder.setClass("summary-order");
-summaryOrder.setInnerText("Summary Order");
-
-const totalPayment = createElement("p");
-totalPayment.setClass("total-payment");
-totalPayment.setInnerText("Total Payment(2): $200");
-
-// > checkout button
-const checkoutButton = createElement("button");
-checkoutButton.setClass("checkout-button");
-checkoutButton.setInnerText("Checkout");
-// > checkout button
-
-// > clear all cart button
-const clearAllCartButton = createElement("button");
-clearAllCartButton.setClass("clear-all-cart-button");
-clearAllCartButton.setInnerText("Clear All Cart");
-// > clear all cart button
-
-summaryOrder.element.appendChild(totalPayment.element);
-summaryOrder.element.appendChild(checkoutButton.element);
-summaryOrder.element.appendChild(clearAllCartButton.element);
-
-containerShoppingCart.element.appendChild(summaryOrder.element);
-// ========================= summary order =========================>
+renderCartItems(cartItems.items);
 
 export { containerShoppingCart, renderCartItems };
