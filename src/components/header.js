@@ -14,8 +14,6 @@ let currentScroll = window.scrollY;
 
 window.addEventListener("scroll", () => {
   const scrollY = window.scrollY;
-  console.log(scrollY);
-
   if (scrollY > 50 && scrollY > currentScroll) {
     header.classList.add("visible");
     containerShoppingCart.setClass("visible-cart");
