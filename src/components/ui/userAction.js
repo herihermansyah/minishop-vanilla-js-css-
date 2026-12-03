@@ -1,3 +1,4 @@
+import { cartItems } from "../../store/cart-store.js";
 import createElement from "../../utils/createElements.js";
 import { containerShoppingCart } from "../shoppingCart.js";
 // ======================== user action ========================
@@ -20,7 +21,7 @@ iconCart.setClass("fa-cart-shopping");
 // count badge =========================>
 const countBadge = createElement("span");
 countBadge.setClass("count-badge");
-countBadge.setInnerText("99+");
+countBadge.setInnerText(cartItems.items.length);
 // count badge =========================>
 
 // logic to display/hide shopping cart =========================>
