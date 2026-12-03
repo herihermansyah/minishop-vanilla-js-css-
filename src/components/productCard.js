@@ -1,16 +1,7 @@
+import products from "../service/fetchProducts.js";
 import createElement from "../utils/createElements.js";
-
-const products = Array.from({ length: 10 }).map((_, i) => ({
-  id: i + 1,
-  thumbnail:
-    "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
-  title: "herman herman herman herman herman hermans herman herman herman",
-  description:
-    "hermansyah herman herman herman herman herman hermans herman herman herman",
-  discountPercentage: 10,
-  discountedPrice: 20,
-  price: 99,
-}));
+import calculateDiscounted from "../utils/calculateDiscounted.js";
+import formatCurrency from "../utils/formatCurrency.js";
 
 const main = document.getElementById("main");
 
@@ -60,22 +51,14 @@ products.forEach((item) => {
   // product price =========================>
   const productPrice = createElement("p");
   productPrice.setClass("product-card-price");
-  productPrice.setInnerText(
-    item.price.toLocaleString("en-US", {
-      currency: "USD",
-      style: "currency",
-    }),
-  );
+  productPrice.setInnerText(formatCurrency(item.price));
   // product price =========================>
 
   // product discounted price =========================>
   const productDiscountedPrice = createElement("p");
   productDiscountedPrice.setClass("product-card-discounted-price");
   productDiscountedPrice.setInnerText(
-    item.discountedPrice.toLocaleString("en-US", {
-      currency: "USD",
-      style: "currency",
-    }),
+    formatCurrency(calculateDiscounted(item.price, item.discountPercentage)),
   );
   // product discounted price =========================>
 
