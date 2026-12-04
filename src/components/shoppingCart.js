@@ -1,5 +1,6 @@
 import { cartItems } from "../store/cart-store.js";
 import createElement from "../utils/createElements.js";
+import formatCurrency from "../utils/formatCurrency.js";
 
 // ========================= shopping cart =========================>
 // > render cart items
@@ -65,6 +66,10 @@ function renderCartItems(items) {
     const iconDecrease = createElement("i");
     iconDecrease.setClass("fa-solid");
     iconDecrease.setClass("fa-minus");
+
+    buttonDecrease.setEvent("click", () => {
+      cartItems.decreaseQuantity(item);
+    });
     // > button decrease quantity cart item
 
     buttonDecrease.element.appendChild(iconDecrease.element);
@@ -79,6 +84,10 @@ function renderCartItems(items) {
     iconIncrease.setClass("fa-solid");
     iconIncrease.setClass("fa-plus");
 
+    buttonIncrease.setEvent("click", () => {
+      cartItems.increaseQuantity(item);
+    });
+
     buttonIncrease.element.appendChild(iconIncrease.element);
     // > button increase quantity cart item
 
@@ -89,7 +98,9 @@ function renderCartItems(items) {
 
     const totalPriceCart = createElement("span");
     totalPriceCart.setClass("shopping-list-total-price");
-    totalPriceCart.setInnerText(`Total Price: $${item.totalPrice}`);
+    totalPriceCart.setInnerText(
+      `Total Price: ${formatCurrency(item.totalPrice)}`,
+    );
 
     shoppingCartRight.element.appendChild(titleCart.element);
     shoppingCartRight.element.appendChild(discountedPriceCart.element);
@@ -111,7 +122,9 @@ function renderCartItems(items) {
 
   const totalPayment = createElement("p");
   totalPayment.setClass("total-payment");
-  totalPayment.setInnerText("Total Payment(2): $200");
+  totalPayment.setInnerText(
+    `Total Payment(${cartItems.totalQuantity()}): ${formatCurrency(cartItems.totalPayment())}`,
+  );
 
   // > checkout button
   const checkoutButton = createElement("button");
@@ -123,6 +136,9 @@ function renderCartItems(items) {
   const clearAllCartButton = createElement("button");
   clearAllCartButton.setClass("clear-all-cart-button");
   clearAllCartButton.setInnerText("Clear All Cart");
+  clearAllCartButton.setEvent("click", () => {
+    cartItems.removeAllCart();
+  });
   // > clear all cart button
 
   summaryOrder.element.appendChild(totalPayment.element);
