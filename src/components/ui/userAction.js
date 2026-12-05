@@ -1,4 +1,4 @@
-import { cartItems } from "../../store/cart-store.js";
+// import { cartItems } from "../../store/cart-store.js";
 import createElement from "../../utils/createElements.js";
 import { containerShoppingCart } from "../shoppingCart.js";
 // ======================== user action ========================
@@ -21,7 +21,17 @@ iconCart.setClass("fa-cart-shopping");
 // count badge =========================>
 const countBadge = createElement("span");
 countBadge.setClass("count-badge");
-countBadge.setInnerText(cartItems.items.length);
+
+function updateBadgeCount(total) {
+  countBadge.setInnerText(total);
+}
+
+// > get cart store on local storage
+// > use reduce method to get total cart
+const savedCart = JSON.parse(localStorage.getItem("cart")) || [];
+const initalTotal = savedCart.reduce((acc, item) => acc + item.quantity, 0);
+
+updateBadgeCount(initalTotal);
 // count badge =========================>
 
 // logic to display/hide shopping cart =========================>
@@ -49,4 +59,4 @@ containerBadge.element.appendChild(iconCart.element);
 containerBadge.element.appendChild(countBadge.element);
 // pairing the entire badge inside containerBadge =========================>
 
-export { containerBadge };
+export { containerBadge, updateBadgeCount };
