@@ -1,4 +1,5 @@
 import { renderCartItems } from "../components/shoppingCart.js";
+import { updateBadgeCount } from "../components/ui/userAction.js";
 import calculateDiscountedPrice from "../utils/calculateDiscounted.js";
 
 // ======================== cart manage ========================
@@ -103,6 +104,7 @@ class CartMangage {
   // render cart  ==============================>
   renderCart() {
     renderCartItems(this.items);
+    updateBadgeCount(this.totalQuantity());
   }
   // render cart  ==============================>
 
