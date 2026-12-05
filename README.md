@@ -1,4 +1,4 @@
-# 🛒 ShopMini TS — E-Commerce Web Application
+# 🛒 ShopMini — E-Commerce Web Application
 
 A lightweight, high-performance mini e-commerce web application built purely with **Vanilla JavaScript** and **Vanilla CSS**
 
