@@ -76,7 +76,8 @@ function renderCartItems(items) {
       iconDecrease.setClass("fa-solid");
       iconDecrease.setClass("fa-minus");
 
-      buttonDecrease.setEvent("click", () => {
+      buttonDecrease.setEvent("click", (e) => {
+        e.stopPropagation();
         cartItems.decreaseQuantity(item);
       });
       // > button decrease quantity cart item
@@ -93,7 +94,8 @@ function renderCartItems(items) {
       iconIncrease.setClass("fa-solid");
       iconIncrease.setClass("fa-plus");
 
-      buttonIncrease.setEvent("click", () => {
+      buttonIncrease.setEvent("click", (e) => {
+        e.stopPropagation();
         cartItems.increaseQuantity(item);
       });
 
@@ -140,7 +142,8 @@ function renderCartItems(items) {
   const clearAllCartButton = createElement("button");
   clearAllCartButton.setClass("clear-all-cart-button");
   clearAllCartButton.setInnerText("Clear All Cart");
-  clearAllCartButton.setEvent("click", () => {
+  clearAllCartButton.setEvent("click", (e) => {
+    e.stopPropagation();
     cartItems.removeAllCart();
   });
   // > clear all cart button
